@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Orbit — інтерактивна AI-вітрина</title>
+  <meta name="description" content="Багатосторінковий інтерактивний сайт-вітрина AI-сервісів: Gemini, Grok Pro, Copilot Pro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <div class="cursor-glow"></div>
+
+  <header class="site-header">
+    <div class="container nav-shell glass">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"></span>
+        <span>AI Orbit</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Головна</a>
+        <a href="plans.html">Тарифи</a>
+        <a href="compare.html">Порівняння</a>
+        <a href="faq.html">FAQ</a>
+        <a href="dashboard.html">Дашборд</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="plans.html" class="btn btn-secondary magnetic">Відкрити тарифи</a>
+        <button class="btn btn-primary magnetic" data-open-modal>Залишити заявку</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section hero-home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Demo / Multi-page AI Showcase</span>
+          <h1 class="page-title">AI‑сайт, що змінює структуру під час прокрутки</h1>
+          <p class="lead">
+            Це не звичайний лендинг. Користувач проходить через живу сцену:
+            спочатку оффер, потім карточки що розлітаються, далі порівняння і вибір AI під задачу.
+          </p>
+
+          <div class="button-row">
+            <a href="plans.html" class="btn btn-primary magnetic">Дивитись тарифи</a>
+            <a href="compare.html" class="btn btn-secondary magnetic">Порівняти ШІ</a>
+            <button class="btn btn-secondary magnetic" data-open-modal>Заявка</button>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box glass">
+              <strong>4 сторінки</strong>
+              <span>Головна, тарифи, порівняння, FAQ</span>
+            </div>
+            <div class="stat-box glass">
+              <strong>GSAP scroll</strong>
+              <span>Плавна перебудова блоків при прокрутці</span>
+            </div>
+            <div class="stat-box glass">
+              <strong>Demo pricing</strong>
+              <span>Gemini $7 • Grok $15 • Copilot $2</span>
+            </div>
+          </div>
+
+          <p class="disclaimer">
+            Важливо: назви Gemini, Grok і Copilot використовуються лише як demo-порівняння / шаблон вітрини.
+          </p>
+        </div>
+
+        <div class="hero-orbit glass tilt-card">
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+
+          <article class="center-core glass">
+            <div class="plan-pill">AI Orbit / home scene</div>
+            <h3>Живий інтерфейс замість звичайного скролу</h3>
+            <p>
+              Карточки плавають, кнопки реагують на курсор, фон рухається, а центральна сцена збирається у comparison layout.
+            </p>
+          </article>
+
+          <div class="float-chip chip-a">Gemini • demo $7</div>
+          <div class="float-chip chip-b">Grok Pro • demo $15</div>
+          <div class="float-chip chip-c">Copilot Pro • demo $2</div>
+          <div class="float-chip chip-d">Scroll Morph • Interactive</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="feature-band">
+          <div class="band-card glass reveal">
+            <div class="icon-bubble">⚡</div>
+            <h3>Швидка подача</h3>
+            <p>Оффер → візуальний хук → план → порівняння → FAQ. Без нудної лінійної структури.</p>
+          </div>
+          <div class="band-card glass reveal">
+            <div class="icon-bubble">🎛</div>
+            <h3>Живий UX</h3>
+            <p>Magnetic buttons, tilt-карточки, анімовані градієнти та pinned scroll-сцени.</p>
+          </div>
+          <div class="band-card glass reveal">
+            <div class="icon-bubble">📊</div>
+            <h3>Порівняння ШІ</h3>
+            <p>Окрема сторінка з comparison table та фокусом на задачі: research, realtime, office, budget.</p>
+          </div>
+          <div class="band-card glass reveal">
+            <div class="icon-bubble">🧩</div>
+            <h3>Багатосторінковість</h3>
+            <p>Сайт не виглядає шаблоном з одного екрану — у нього є маршрут і логіка поведінки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="morph-scene" id="experience">
+      <div class="scene-shell">
+        <div class="sticky-stage glass">
+          <div class="scene-copy step-1 is-visible">
+            <h3>Спочатку — єдиний центр уваги</h3>
+            <p>
+              Показуємо одну сильну карточку і один зрозумілий сенс:
+              тут користувач розуміє, що сайт не "про все одразу", а про вибір підходящого AI.
+            </p>
+          </div>
+
+          <div class="scene-copy step-2">
+            <h3>Потім — інтерфейс розкривається</h3>
+            <p>
+              Під час прокрутки карточки виходять з центру, формують нову композицію
+              і підводять користувача до порівняння моделей.
+            </p>
+          </div>
+
+          <div class="scene-copy step-3">
+            <h3>У фіналі — логіка вибору</h3>
+            <p>
+              Користувач бачить не тільки ціни, але й те, для яких сценаріїв краще підходить кожен AI.
+            </p>
+          </div>
+
+          <div class="scene-grid">
+            <article class="scene-card spotlight-card glass">
+              <div class="plan-pill">Central Focus</div>
+              <h3>Обери AI під свою задачу</h3>
+              <p>
+                Не просто "дешевше чи дорожче", а по реальній ролі:
+                документи, realtime, офісна робота, бюджетний вхід.
+              </p>
+            </article>
+
+            <article class="scene-card plan-fly gemini">
+              <div class="plan-pill">Gemini</div>
+              <h4>$7</h4>
+              <p>Demo-подача для research, документів та мультимодальних сценаріїв.</p>
+            </article>
+
+            <article class="scene-card plan-fly grok">
+              <div class="plan-pill">Grok Pro</div>
+              <h4>$15</h4>
+              <p>Demo-подача для швидкого потоку, трендів та більш "живої" стрічки.</p>
+            </article>
+
+            <article class="scene-card plan-fly copilot">
+              <div class="plan-pill">Copilot Pro</div>
+              <h4>$2</h4>
+              <p>Demo-подача для office-first сценаріїв та простого бюджетного входу.</p>
+            </article>
+
+            <div class="compare-preview glass">
+              <div class="small-caps">Preview</div>
+              <h3>Comparison Snapshot</h3>
+
+              <div class="bar-list">
+                <div class="bar"><span style="width:85%"></span></div>
+                <div class="bar"><span style="width:68%"></span></div>
+                <div class="bar"><span style="width:92%"></span></div>
+              </div>
+
+              <ul class="metric-list">
+                <li>Gemini → research / docs</li>
+                <li>Grok Pro → realtime / trend pulse</li>
+                <li>Copilot Pro → office / budget entry</li>
+              </ul>
+
+              <a href="compare.html" class="btn btn-secondary magnetic">Відкрити порівняння</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Plans Snapshot</span>
+          <h2>Три карточки в одному візуальному ритмі</h2>
+          <p>
+            Нижче — preview тарифної сторінки. Всі карточки зроблені в спільній системі,
+            але кожна має свій акцент, колір і сценарій.
+          </p>
+        </div>
+
+        <div class="plan-grid">
+          <article class="plan-card glass tilt-card plan-gemini reveal">
+            <header>
+              <div>
+                <div class="plan-pill">Gemini</div>
+                <h3>Docs / Research</h3>
+              </div>
+              <span class="tag-good">Demo</span>
+            </header>
+
+            <div class="price-line">
+              <strong>$7</strong>
+              <span>/міс</span>
+            </div>
+
+            <p>Шаблонна подача для довгих документів, аналітики та контекстної роботи.</p>
+
+            <ul class="list">
+              <li><span class="tick">✓</span><span>Сценарії для текстів та дослідження</span></li>
+              <li><span class="tick">✓</span><span>Зручний блок переваг</span></li>
+              <li><span class="tick">✓</span><span>Подача як акуратний middle-plan</span></li>
+            </ul>
+
+            <div class="button-row">
+              <a href="plans.html#gemini" class="btn btn-secondary magnetic">Відкрити</a>
+            </div>
+            <p class="badge-note">Ціна в шаблоні demo, не офіційний прайс.</p>
+          </article>
+
+          <article class="plan-card glass tilt-card plan-grok reveal">
+            <header>
+              <div>
+                <div class="plan-pill">Grok Pro</div>
+                <h3>Realtime / Energy</h3>
+              </div>
+              <span class="tag-mid">High</span>
+            </header>
+
+            <div class="price-line">
+              <strong>$15</strong>
+              <span>/міс</span>
+            </div>
+
+            <p>Більш "заряджена" карточка для акценту на тренди, динаміку та швидкий потік ідей.</p>
+
+            <ul class="list">
+              <li><span class="tick">✓</span><span>Преміальна цінова подача</span></li>
+              <li><span class="tick">✓</span><span>Сильний візуальний контраст</span></li>
+              <li><span class="tick">✓</span><span>Підходить для дорогого CTA</span></li>
+            </ul>
+
+            <div class="button-row">
+              <a href="plans.html#grok" class="btn btn-secondary magnetic">Відкрити</a>
+            </div>
+            <p class="badge-note">Ціна в шаблоні demo, не офіційний прайс.</p>
+          </article>
+
+          <article class="plan-card glass tilt-card plan-copilot reveal">
+            <header>
+              <div>
+                <div class="plan-pill">Copilot Pro</div>
+                <h3>Office / Entry</h3>
+              </div>
+              <span class="tag-budget">Budget</span>
+            </header>
+
+            <div class="price-line">
+              <strong>$2</strong>
+              <span>/міс</span>
+            </div>
+
+            <p>Карточка з низьким входом для бюджетного сценарію та office-oriented подачі.</p>
+
+            <ul class="list">
+              <li><span class="tick">✓</span><span>Легкий поріг входу</span></li>
+              <li><span class="tick">✓</span><span>Простий оффер</span></li>
+              <li><span class="tick">✓</span><span>Добре працює як fast-start tier</span></li>
+            </ul>
+
+            <div class="button-row">
+              <a href="plans.html#copilot" class="btn btn-secondary magnetic">Відкрити</a>
+            </div>
+            <p class="badge-note">Ціна в шаблоні demo, не офіційний прайс.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container panel glass">
+        <div class="section-head left">
+          <span class="eyebrow">Final CTA</span>
+          <h2>Хочеш, щоб сайт відчувався як продукт, а не як звичайний лендинг?</h2>
+          <p>
+            Цей шаблон вже задає потрібний настрій: рух, глибину, інтерактив та нормальну навігацію між сторінками.
+            Далі можна підключити форму, Telegram, CRM або оплату.
+          </p>
+        </div>
+
+        <div class="button-row">
+          <a href="compare.html" class="btn btn-primary magnetic">Відкрити порівняння</a>
+          <a href="faq.html" class="btn btn-secondary magnetic">FAQ</a>
+          <button class="btn btn-secondary magnetic" data-open-modal>Залишити заявку</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-shell glass">
+      <strong>AI Orbit</strong>
+      <p>Demo-template для чесної AI-вітрини. Gemini, Grok і Copilot належать їхнім правовласникам.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="leadModal">
+    <div class="modal-card glass">
+      <button class="icon-btn" data-close-modal>×</button>
+      <span class="eyebrow">Заявка</span>
+      <h3 class="modal-title">Залишити заявку</h3>
+      <p class="modal-lead">Заповни форму — ми зв'яжемось із тобою найближчим часом.</p>
+
+      <form class="lead-form">
+        <div class="form-row">
+          <label>Ім'я</label>
+          <input type="text" placeholder="Твоє ім'я" required />
+        </div>
+
+        <div class="form-row">
+          <label>E-mail</label>
+          <input type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-row">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+380 67 123 45 67" />
+        </div>
+
+        <div class="form-row">
+          <label>Що цікавить?</label>
+          <select required>
+            <option value="">Обрати</option>
+            <option>Gemini — demo $7</option>
+            <option>Grok Pro — demo $15</option>
+            <option>Copilot Pro — demo $2</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Коментар</label>
+          <textarea placeholder="Наприклад: хочу підключити форму і Telegram"></textarea>
+        </div>
+
+        <button class="btn btn-primary full magnetic" type="submit">Надіслати</button>
+        <div class="success-note">✅ Заявку отримано! Ми зв'яжемось із вами найближчим часом.</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

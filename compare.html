@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Orbit — порівняння ШІ</title>
+  <meta name="description" content="Порівняння AI-сервісів за задачами: research, realtime, office, budget. Demo template." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-bar"></div>
+  <div class="cursor-glow"></div>
+
+  <header class="site-header">
+    <div class="container nav-shell glass">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"></span>
+        <span>AI Orbit</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Головна</a>
+        <a href="plans.html">Тарифи</a>
+        <a href="compare.html" class="active">Порівняння</a>
+        <a href="faq.html">FAQ</a>
+        <a href="dashboard.html">Дашборд</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="plans.html" class="btn btn-secondary magnetic">Тарифи</a>
+        <button class="btn btn-primary magnetic" data-open-modal>Залишити заявку</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head left">
+          <span class="eyebrow">Compare / Task-based view</span>
+          <h1 class="page-title">Порівнюй ШІ за задачею, а не лише за ціною</h1>
+          <p class="lead">
+            Це приклад comparison-page. Формулювання нижче — шаблонна подача і потребують
+            перевірки за актуальними можливостями офіційних сервісів.
+          </p>
+        </div>
+
+        <div class="switch-row">
+          <button class="filter-btn active" data-focus="research">Research</button>
+          <button class="filter-btn" data-focus="realtime">Realtime</button>
+          <button class="filter-btn" data-focus="office">Office</button>
+          <button class="filter-btn" data-focus="budget">Budget</button>
+        </div>
+
+        <p class="focus-note" id="focusNote">
+          Підсвічуємо сценарії для довгих документів, аналітики та дослідницької роботи.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 18px;">
+      <div class="container compare-table glass reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>ШІ</th>
+              <th>Головний вектор</th>
+              <th>Docs / research</th>
+              <th>Realtime / pulse</th>
+              <th>Office / routine</th>
+              <th>Demo ціна</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Gemini</strong>
+                <div class="badge-note">Приклад позиціонування: документи, аналіз, long-form</div>
+              </td>
+              <td><span class="tag-good">Research / Docs</span></td>
+              <td class="highlightable" data-focuses="research">Сильна зона</td>
+              <td class="highlightable" data-focuses="realtime">Помірно</td>
+              <td class="highlightable" data-focuses="office">Нормально</td>
+              <td class="highlightable" data-focuses="">$7 demo</td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong>Grok Pro</strong>
+                <div class="badge-note">Приклад позиціонування: динаміка, потік, "жива" подача</div>
+              </td>
+              <td><span class="tag-mid">Realtime / Energy</span></td>
+              <td class="highlightable" data-focuses="research">Нормально</td>
+              <td class="highlightable" data-focuses="realtime">Сильна зона</td>
+              <td class="highlightable" data-focuses="office">Помірно</td>
+              <td class="highlightable" data-focuses="">$15 demo</td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong>Copilot Pro</strong>
+                <div class="badge-note">Приклад позиціонування: офіс, повсякденна рутина, low-entry</div>
+              </td>
+              <td><span class="tag-budget">Office / Budget</span></td>
+              <td class="highlightable" data-focuses="research">Базово</td>
+              <td class="highlightable" data-focuses="realtime">Базово</td>
+              <td class="highlightable" data-focuses="office">Сильна зона</td>
+              <td class="highlightable" data-focuses="budget">$2 demo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hscroll section">
+      <div class="hscroll-shell">
+        <div class="hscroll-track">
+          <article class="metric-panel glass">
+            <div>
+              <div class="small-caps">01 / research</div>
+              <h3>Коли користувач працює з аналізом і документами</h3>
+              <p>
+                У такій подачі найкраще виглядає більш "спокійний" і структурний AI.
+                На сайті це можна посилювати карточками docs, summaries, long-form workflows.
+              </p>
+              <ul class="metric-list">
+                <li>— Покажи блоки для аналітики</li>
+                <li>— Посиль цінність не швидкістю, а якістю структури</li>
+                <li>— Підходить для Gemini-style positioning</li>
+              </ul>
+            </div>
+            <a href="plans.html#gemini" class="btn btn-secondary magnetic">Дивитись Gemini-блок</a>
+          </article>
+
+          <article class="metric-panel glass">
+            <div>
+              <div class="small-caps">02 / realtime</div>
+              <h3>Коли потрібен більш живий, швидкий і "гарячий" сценарій</h3>
+              <p>
+                Такий блок добре продається через енергію, рух, контраст і premium-подачу.
+                Тут гарно виглядають яскраві карточки та більш сміливі CTA.
+              </p>
+              <ul class="metric-list">
+                <li>— Акцент на pulse і speed</li>
+                <li>— Візуально посилюй premium-tier</li>
+                <li>— Підходить для Grok-style positioning</li>
+              </ul>
+            </div>
+            <a href="plans.html#grok" class="btn btn-secondary magnetic">Дивитись Grok-блок</a>
+          </article>
+
+          <article class="metric-panel glass">
+            <div>
+              <div class="small-caps">03 / office</div>
+              <h3>Коли потрібен прагматичний AI для документів і рутини</h3>
+              <p>
+                Тут користувач купує не "вау", а зручність: допомога в роботі,
+                документний потік, everyday usage, lower friction.
+              </p>
+              <ul class="metric-list">
+                <li>— Подавай через простоту і зрозумілість</li>
+                <li>— Тримай нижчий поріг входу</li>
+                <li>— Підходить для Copilot-style positioning</li>
+              </ul>
+            </div>
+            <a href="plans.html#copilot" class="btn btn-secondary magnetic">Дивитись Copilot-блок</a>
+          </article>
+
+          <article class="metric-panel glass">
+            <div>
+              <div class="small-caps">04 / budget</div>
+              <h3>Коли ключове — низький вхід і швидкий старт</h3>
+              <p>
+                Найдешевший tier може бути не найпотужнішим, але він чудово працює як
+                точка входу. Потім користувач вже може перейти на дорожчий план.
+              </p>
+              <ul class="metric-list">
+                <li>— Starter-tier знижує опір</li>
+                <li>— Добре для тестового first-touch</li>
+                <li>— Потім можна робити up-sell</li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary magnetic" data-open-modal>Запросити старт</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <div class="info-card glass reveal">
+            <div class="icon-bubble">🧠</div>
+            <h3>Якщо продаєш через "розумність"</h3>
+            <p>Роби акцент на research, long-form, документи та структуру.</p>
+          </div>
+          <div class="info-card glass reveal">
+            <div class="icon-bubble">⚡</div>
+            <h3>Якщо продаєш через енергію</h3>
+            <p>Підкреслюй динаміку, потік, швидкість, тренди та premium-настрій.</p>
+          </div>
+          <div class="info-card glass reveal">
+            <div class="icon-bubble">💼</div>
+            <h3>Якщо продаєш через користь</h3>
+            <p>Став вперед office, рутину, повсякденну цінність і low-entry оффер.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container panel glass">
+        <div class="section-head left">
+          <span class="eyebrow">Important note</span>
+          <h2>Порівняння — це орієнтир, а не заміна офіційній документації</h2>
+          <p>
+            Якщо публікуєш такий блок реально, перевір актуальні функції, умови та офіційні ціни.
+            Найкраще використовувати порівняння як editor's view або demo-подачу.
+          </p>
+        </div>
+
+        <div class="button-row">
+          <a href="faq.html" class="btn btn-primary magnetic">Відкрити FAQ</a>
+          <a href="plans.html" class="btn btn-secondary magnetic">Повернутись до тарифів</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-shell glass">
+      <strong>AI Orbit</strong>
+      <p>Comparison page — demo. Перед публікацією перевір факти та статус використання брендів.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="leadModal">
+    <div class="modal-card glass">
+      <button class="icon-btn" data-close-modal>×</button>
+      <span class="eyebrow">Заявка</span>
+      <h3 class="modal-title">Залишити заявку</h3>
+      <p class="modal-lead">Заповни форму — ми зв'яжемось із тобою найближчим часом.</p>
+
+      <form class="lead-form">
+        <div class="form-row">
+          <label>Ім'я</label>
+          <input type="text" placeholder="Твоє ім'я" required />
+        </div>
+
+        <div class="form-row">
+          <label>E-mail</label>
+          <input type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-row">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+380 67 123 45 67" />
+        </div>
+
+        <div class="form-row">
+          <label>Інтерес</label>
+          <select required>
+            <option value="">Обрати</option>
+            <option>Research / Docs</option>
+            <option>Realtime / Trend Pulse</option>
+            <option>Office / Budget Entry</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Коментар</label>
+          <textarea placeholder="Наприклад: хочу зробити порівняння детальнішим"></textarea>
+        </div>
+
+        <button class="btn btn-primary full magnetic" type="submit">Надіслати</button>
+        <div class="success-note">✅ Заявку отримано! Ми зв'яжемось із вами найближчим часом.</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

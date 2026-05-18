@@ -1,0 +1,8 @@
+.env
+leads.db
+leads.xlsx
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

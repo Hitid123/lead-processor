@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Orbit — Дашборд лідів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060813;
+      --surface: rgba(255,255,255,.06);
+      --surface-strong: rgba(255,255,255,.10);
+      --line: rgba(255,255,255,.10);
+      --text: #f4f7ff;
+      --muted: #96a3c6;
+      --violet: #7c5cff;
+      --cyan: #21d4fd;
+      --pink: #ff6ac2;
+      --green: #79ffb2;
+      --gold: #ffd36a;
+      --red: #ff5f7e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124,92,255,.14), transparent 22%),
+        radial-gradient(circle at 85% 20%, rgba(33,212,253,.12), transparent 20%),
+        radial-gradient(circle at 50% 90%, rgba(255,106,194,.08), transparent 24%),
+        linear-gradient(180deg, #05070f 0%, #091121 50%, #05070f 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(124,92,255,.12), transparent 16%),
+        radial-gradient(circle at 70% 25%, rgba(33,212,253,.10), transparent 16%),
+        radial-gradient(circle at 50% 70%, rgba(121,255,178,.06), transparent 18%);
+      filter: blur(40px);
+      z-index: -1;
+      animation: aurora 16s ease-in-out infinite;
+    }
+
+    @keyframes aurora {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: .8; }
+      33%       { transform: scale(1.04) rotate(1.5deg); opacity: 1; }
+      66%       { transform: scale(.97) rotate(-1deg); opacity: .85; }
+    }
+
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+    }
+
+    /* ── Header ── */
+    .dash-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6,8,19,.7);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(20px);
+    }
+
+    .dash-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+    }
+
+    .dash-nav { display: flex; gap: 8px; }
+
+    .back-link {
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s, border-color .2s;
+    }
+    .back-link:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+
+    .refresh-btn {
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity .2s;
+    }
+    .refresh-btn:hover { opacity: .85; }
+    .refresh-btn.spinning .icon { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Layout ── */
+    .dash-body { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── Page title ── */
+    .page-top { margin-bottom: 36px; }
+    .page-top h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .page-top p { color: var(--muted); font-size: 14px; }
+
+    /* ── Stat cards ── */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-card {
+      padding: 20px 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent, var(--violet));
+      opacity: .07;
+    }
+
+    .stat-card .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .stat-card .value { font-size: 36px; font-weight: 800; line-height: 1; }
+    .stat-card .emoji { font-size: 22px; margin-bottom: 4px; }
+
+    .stat-total  { --accent: var(--violet); border: 1px solid rgba(124,92,255,.25); background: rgba(124,92,255,.08); }
+    .stat-hot    { --accent: var(--red);    border: 1px solid rgba(255,95,126,.25);  background: rgba(255,95,126,.08); }
+    .stat-warm   { --accent: var(--gold);   border: 1px solid rgba(255,211,106,.25); background: rgba(255,211,106,.08); }
+    .stat-cold   { --accent: var(--cyan);   border: 1px solid rgba(33,212,253,.25);  background: rgba(33,212,253,.08); }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+
+    .f-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .f-btn:hover { color: var(--text); border-color: rgba(255,255,255,.22); }
+    .f-btn.active { background: var(--violet); border-color: var(--violet); color: #fff; }
+
+    /* ── Empty / Loading states ── */
+    .state-box {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--muted);
+    }
+    .state-box .big { font-size: 48px; margin-bottom: 16px; }
+    .state-box h3 { font-size: 18px; color: var(--text); margin-bottom: 8px; }
+    .state-box p  { font-size: 14px; }
+
+    /* ── Lead cards ── */
+    .leads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 480px) { .leads-grid { grid-template-columns: 1fr; } }
+
+    .lead-card {
+      padding: 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .lead-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .lead-card.hot  { border-left: 3px solid var(--red);    background: rgba(255,95,126,.05);  }
+    .lead-card.warm { border-left: 3px solid var(--gold);   background: rgba(255,211,106,.05); }
+    .lead-card.cold { border-left: 3px solid var(--cyan);   background: rgba(33,212,253,.05);  }
+
+    /* Card header */
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+
+    .card-id { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      white-space: nowrap;
+    }
+    .badge.hot  { background: rgba(255,95,126,.18);  color: #ff7e95; border: 1px solid rgba(255,95,126,.3); }
+    .badge.warm { background: rgba(255,211,106,.18); color: #ffd36a; border: 1px solid rgba(255,211,106,.3); }
+    .badge.cold { background: rgba(33,212,253,.18);  color: #21d4fd; border: 1px solid rgba(33,212,253,.3); }
+
+    /* Contact info */
+    .card-contact { display: flex; flex-direction: column; gap: 5px; }
+
+    .contact-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .contact-row .ico { width: 20px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .contact-row .val { color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .contact-row .val.muted { color: var(--muted); font-weight: 400; }
+
+    /* Summary */
+    .card-summary {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-summary strong { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.3); margin-bottom: 5px; }
+
+    /* Message */
+    .card-message {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      border-left: 2px solid var(--line);
+      padding-left: 12px;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .card-footer { display: flex; justify-content: flex-end; }
+    .card-date { font-size: 11px; color: rgba(255,255,255,.25); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(121,255,178,.15);
+      border: 1px solid rgba(121,255,178,.3);
+      color: var(--green);
+      backdrop-filter: blur(12px);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform .3s, opacity .3s;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── Auto-refresh line ── */
+    .auto-bar {
+      height: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      position: fixed;
+      top: 64px;
+      left: 0;
+      z-index: 99;
+      transition: width linear;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="dash-header">
+    <a href="index.html" class="dash-brand">
+      <span class="brand-dot"></span>
+      AI Orbit
+    </a>
+    <div class="dash-nav">
+      <a href="index.html" class="back-link">← Лендинг</a>
+      <button class="refresh-btn" id="refreshBtn" onclick="loadLeads(true)">
+        <span class="icon">↻</span> Оновити
+      </button>
+    </div>
+  </header>
+
+  <div class="auto-bar" id="autoBar"></div>
+
+  <div class="dash-body">
+    <div class="page-top">
+      <h1>Дашборд лідів</h1>
+      <p id="lastUpdate">Завантаження...</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card stat-total glass">
+        <span class="emoji">📋</span>
+        <span class="label">Всього заявок</span>
+        <span class="value" id="statTotal">—</span>
+      </div>
+      <div class="stat-card stat-hot glass">
+        <span class="emoji">🔥</span>
+        <span class="label">Гарячі (Hot)</span>
+        <span class="value" id="statHot">—</span>
+      </div>
+      <div class="stat-card stat-warm glass">
+        <span class="emoji">🌡️</span>
+        <span class="label">Теплі (Warm)</span>
+        <span class="value" id="statWarm">—</span>
+      </div>
+      <div class="stat-card stat-cold glass">
+        <span class="emoji">❄️</span>
+        <span class="label">Холодні (Cold)</span>
+        <span class="value" id="statCold">—</span>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <span>Фільтр:</span>
+      <button class="f-btn active" data-filter="all">Всі</button>
+      <button class="f-btn" data-filter="hot">🔥 Гарячі</button>
+      <button class="f-btn" data-filter="warm">🌡️ Теплі</button>
+      <button class="f-btn" data-filter="cold">❄️ Холодні</button>
+    </div>
+
+    <!-- Leads -->
+    <div id="leadsContainer"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script>
+    const API = window.API_URL || "http://localhost:8000";
+    let allLeads = [];
+    let currentFilter = "all";
+    let autoTimer = null;
+    const AUTO_REFRESH = 30; // seconds
+
+    const EMOJI = { hot: "🔥", warm: "🌡️", cold: "❄️" };
+    const LABEL = { hot: "Гарячий", warm: "Теплий", cold: "Холодний" };
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleString("uk-UA", {
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      } catch { return iso; }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function updateStats(leads) {
+      document.getElementById("statTotal").textContent = leads.length;
+      document.getElementById("statHot").textContent   = leads.filter(l => l.classification === "hot").length;
+      document.getElementById("statWarm").textContent  = leads.filter(l => l.classification === "warm").length;
+      document.getElementById("statCold").textContent  = leads.filter(l => l.classification === "cold").length;
+    }
+
+    function renderLeads(leads) {
+      const filtered = currentFilter === "all" ? leads : leads.filter(l => l.classification === currentFilter);
+      const container = document.getElementById("leadsContainer");
+
+      if (!leads.length) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="big">📭</div>
+            <h3>Заявок ще немає</h3>
+            <p>Відправте тестову заявку через форму на лендингу або запустіть <code>python test.py</code></p>
+          </div>`;
+        return;
+      }
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="big">🔍</div>
+            <h3>За цим фільтром заявок немає</h3>
+            <p>Спробуй інший фільтр або надішли нову заявку.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="leads-grid">${filtered.map(renderCard).join("")}</div>`;
+    }
+
+    function renderCard(lead) {
+      const cls  = lead.classification || "cold";
+      const name = lead.name || "Без імені";
+      const email   = lead.email   ? `<div class="contact-row"><span class="ico">📧</span><span class="val">${esc(lead.email)}</span></div>` : "";
+      const phone   = lead.phone   ? `<div class="contact-row"><span class="ico">📞</span><span class="val">${esc(lead.phone)}</span></div>` : "";
+      const company = lead.company ? `<div class="contact-row"><span class="ico">🏢</span><span class="val muted">${esc(lead.company)}</span></div>` : "";
+      const summary = lead.ai_summary
+        ? `<div class="card-summary"><strong>AI-резюме</strong>${esc(lead.ai_summary)}</div>`
+        : "";
+      const message = lead.message
+        ? `<div class="card-message">${esc(lead.message)}</div>`
+        : "";
+
+      return `
+        <div class="lead-card glass ${cls}" style="animation-delay:${Math.random()*0.15}s">
+          <div class="card-head">
+            <div>
+              <div class="card-id">#${lead.id}</div>
+              <div style="font-size:15px;font-weight:700;margin-top:2px">${esc(name)}</div>
+            </div>
+            <span class="badge ${cls}">${EMOJI[cls]} ${LABEL[cls]}</span>
+          </div>
+
+          <div class="card-contact">
+            ${email}${phone}${company}
+          </div>
+
+          ${message}
+          ${summary}
+
+          <div class="card-footer">
+            <span class="card-date">${formatDate(lead.created_at)}</span>
+          </div>
+        </div>`;
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;");
+    }
+
+    async function loadLeads(manual = false) {
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+
+      try {
+        const res  = await fetch(`${API}/leads`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allLeads = await res.json();
+
+        updateStats(allLeads);
+        renderLeads(allLeads);
+
+        const now = new Date().toLocaleString("uk-UA", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("lastUpdate").textContent = `Оновлено о ${now} · ${allLeads.length} ${plural(allLeads.length, "заявка","заявки","заявок")} · автооновлення кожні ${AUTO_REFRESH}с`;
+
+        if (manual) showToast("✅ Дані оновлено");
+      } catch (e) {
+        document.getElementById("lastUpdate").textContent = `⚠️ Не вдалось завантажити — сервер недоступний`;
+        document.getElementById("leadsContainer").innerHTML = `
+          <div class="state-box">
+            <div class="big">🔌</div>
+            <h3>Сервер не відповідає</h3>
+            <p>Запусти бекенд: <code>python -m uvicorn main:app --reload</code></p>
+          </div>`;
+      } finally {
+        btn.classList.remove("spinning");
+        startAutoRefresh();
+      }
+    }
+
+    function plural(n, one, few, many) {
+      const mod10 = n % 10, mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} ${one}`;
+      if ([2,3,4].includes(mod10) && ![12,13,14].includes(mod100)) return `${n} ${few}`;
+      return `${n} ${many}`;
+    }
+
+    function startAutoRefresh() {
+      clearInterval(autoTimer);
+      const bar = document.getElementById("autoBar");
+      const total = AUTO_REFRESH * 1000;
+      const start = Date.now();
+
+      bar.style.transition = "none";
+      bar.style.width = "100%";
+
+      setTimeout(() => {
+        bar.style.transition = `width ${total}ms linear`;
+        bar.style.width = "0%";
+      }, 50);
+
+      autoTimer = setTimeout(() => loadLeads(false), total);
+    }
+
+    // Filter buttons
+    document.querySelectorAll(".f-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderLeads(allLeads);
+      });
+    });
+
+    loadLeads();
+  </script>
+</body>
+</html>
